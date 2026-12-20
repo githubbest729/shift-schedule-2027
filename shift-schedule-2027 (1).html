@@ -1,0 +1,617 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Shift Schedule 2027</title>
+<style>
+:root{--bg:#f4f5f9;--card:#fff;--text:#1d2030;--muted:#6b7086;--line:#e3e5ee;--accent:#3b4cca;--off:#f0f0f4;--radius:14px}
+[data-theme=dark]{--bg:#141622;--card:#1f2233;--text:#e8eaf5;--muted:#9aa0b8;--line:#2f3350;--accent:#7c8cff;--off:#2a2d44}
+*{box-sizing:border-box}
+body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--text)}
+.wrap{max-width:1080px;margin:0 auto;padding:16px}
+h1{font-size:1.5rem;margin:0}
+.sub{color:var(--muted);font-size:.9rem;margin-top:2px}
+header{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;margin-bottom:14px}
+.btns{display:flex;flex-wrap:wrap;gap:8px}
+button,select,input,textarea{font:inherit}
+.btn{border:1px solid var(--line);background:var(--card);padding:8px 14px;border-radius:10px;cursor:pointer;color:var(--text)}
+.btn:hover{border-color:var(--accent)}
+.btn:disabled{opacity:.45;cursor:default}
+.btn.primary{background:var(--accent);color:#fff;border-color:var(--accent)}
+.card{background:var(--card);border-radius:var(--radius);padding:14px;box-shadow:0 1px 3px rgba(20,25,60,.08);margin-bottom:14px}
+.banner{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between}
+.chip{display:inline-flex;align-items:center;gap:6px;padding:5px 11px;border-radius:999px;color:#fff;font-weight:600;font-size:.85rem}
+.legend{display:flex;flex-wrap:wrap;gap:10px}
+.legend .chip{font-weight:500}
+.tabs{display:flex;gap:6px;margin-bottom:12px;flex-wrap:wrap}
+.tab{padding:7px 14px;border-radius:999px;border:1px solid var(--line);background:var(--card);cursor:pointer;color:var(--text)}
+.tab.on{background:var(--accent);color:#fff;border-color:var(--accent)}
+.months{display:flex;gap:6px;overflow-x:auto;padding-bottom:8px;margin-bottom:8px}
+.months .tab{white-space:nowrap;font-size:.85rem;padding:6px 11px}
+.mhead{display:flex;align-items:center;justify-content:space-between;margin-bottom:6px;gap:8px}
+.mhead h2{margin:0;font-size:1.2rem;text-align:center}
+.msum{text-align:center;font-size:.85rem;color:var(--muted);margin-bottom:10px}
+.grid{display:grid;grid-template-columns:repeat(7,1fr);gap:6px}
+.dow{text-align:center;font-size:.75rem;color:var(--muted);font-weight:600;padding:4px 0}
+.day{min-height:84px;border-radius:10px;border:1px solid var(--line);padding:6px;cursor:pointer;background:var(--card);display:flex;flex-direction:column;gap:3px;overflow:hidden;position:relative}
+.day:hover{box-shadow:0 0 0 2px var(--accent)}
+.ro .day{cursor:default}.ro .day:hover{box-shadow:none}
+.day.blank{border:none;background:transparent;cursor:default;box-shadow:none}
+.day .n{font-size:.8rem;font-weight:600;display:flex;gap:4px;align-items:center}
+.day .tag{font-size:.72rem;font-weight:700;color:#fff;border-radius:6px;padding:2px 5px;align-self:flex-start}
+.day .tm{font-size:.68rem;color:var(--muted);line-height:1.2}
+.day .note,.day .lv,.day .hol{font-size:.64rem;border-radius:4px;padding:1px 4px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.day .note{color:#8a5a00;background:#fff4d6}
+.day .lv{color:#fff;background:#0ea5e9}
+.day .lv.sick{background:#e11d48}.day .lv.holiday{background:#a855f7}
+.day .hol{color:#9d174d;background:#fde7f1}
+[data-theme=dark] .day .hol{background:#4a1d33;color:#ffc2dd}
+.day.today{outline:2px solid #e11d48}
+.day.mod::after{content:"edited";position:absolute;top:4px;right:5px;font-size:.58rem;color:var(--muted)}
+.day.off{background:var(--off)}
+.day.flash{animation:fl 1.6s ease 1}
+@keyframes fl{0%,60%{box-shadow:0 0 0 4px #facc15}100%{box-shadow:none}}
+.wk{display:flex;flex-wrap:wrap;gap:10px;align-items:center;padding:11px 14px;border-radius:12px;background:var(--card);margin-bottom:8px;cursor:pointer;border:1px solid transparent;box-shadow:0 1px 2px rgba(20,25,60,.06)}
+.wk:hover{border-color:var(--accent)}
+.wk .no{width:64px;font-weight:700}
+.wk .rng{flex:1;min-width:150px}
+.wk .hrs{color:var(--muted);font-size:.85rem;min-width:170px}
+.wk.cur{border-color:#e11d48}
+.ro .wk{cursor:default}
+.n7{display:grid;grid-template-columns:repeat(7,1fr);gap:6px}
+.n7 .c{border:1px solid var(--line);border-radius:10px;padding:6px;text-align:center;cursor:pointer;font-size:.75rem}
+.n7 .c b{display:block;font-size:.8rem}
+.n7 .c .tag{display:block;color:#fff;border-radius:6px;padding:2px 4px;margin-top:4px;font-weight:700;font-size:.7rem}
+.n7 .c .tm{display:block;color:var(--muted);font-size:.64rem;margin-top:2px}
+.jump{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.jump input,.jump select{padding:7px 9px;border:1px solid var(--line);border-radius:8px;background:var(--card);color:var(--text)}
+.overlay{position:fixed;inset:0;background:rgba(20,22,40,.55);display:none;align-items:center;justify-content:center;padding:14px;z-index:10}
+.overlay.open{display:flex}
+.modal{background:var(--card);color:var(--text);border-radius:16px;padding:20px;width:100%;max-width:480px;max-height:92vh;overflow:auto}
+.modal h3{margin:0 0 4px}
+.modal label.l{display:block;font-size:.85rem;color:var(--muted);margin:12px 0 4px}
+.modal select,.modal input[type=text],.modal input[type=time],.modal input[type=date],.modal textarea{width:100%;padding:8px 10px;border:1px solid var(--line);border-radius:8px;background:var(--card);color:var(--text)}
+.radio,.opt{display:flex;gap:8px;align-items:flex-start;padding:8px 10px;border:1px solid var(--line);border-radius:10px;margin-bottom:6px;cursor:pointer;font-size:.9rem}
+.radio input,.opt input{margin-top:3px}
+.row{display:flex;gap:8px;align-items:center;margin-bottom:8px}
+.row input[type=color]{width:42px;height:36px;padding:0;border:1px solid var(--line);border-radius:8px;background:none}
+.row input[type=text]{flex:1.2}
+.row input[type=time]{flex:1}
+.actions{display:flex;gap:8px;justify-content:flex-end;margin-top:16px;flex-wrap:wrap}
+.hint{font-size:.8rem;color:var(--muted)}
+.warnbox{background:#fff4d6;color:#7a4b00;border-radius:8px;padding:6px 9px;font-size:.82rem;margin-top:8px}
+.sw{display:flex;gap:8px;align-items:center;justify-content:space-between;border-bottom:1px solid var(--line);padding:7px 0;font-size:.88rem}
+.sw button{border:none;background:none;cursor:pointer;color:#e11d48;font-size:1rem}
+.toast{position:fixed;bottom:18px;left:50%;transform:translateX(-50%);background:#1d2030;color:#fff;padding:9px 16px;border-radius:10px;opacity:0;transition:opacity .25s;pointer-events:none;z-index:20}
+.toast.show{opacity:1}
+.ro .edit-only{display:none!important}
+[hidden]{display:none!important}
+@media(max-width:640px){.day{min-height:62px;padding:4px}.day .tm,.day .hol,.day .note{display:none}.day .tag{font-size:.64rem}.grid{gap:3px}.wk .hrs{min-width:100%}.n7 .c .tm{display:none}}
+@media print{:root,[data-theme=dark]{--bg:#fff;--card:#fff;--text:#111;--muted:#555;--line:#ddd;--off:#eee}body{background:#fff}.btns,.tabs,.months,.overlay,.toast,.noprint{display:none!important}.card{box-shadow:none}.day,.tag,.chip{-webkit-print-color-adjust:exact;print-color-adjust:exact}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div>
+      <h1>🗓️ Shift Schedule</h1>
+      <div class="sub" id="subtitle">January 2027 – January 2028 · rotates weekly · click any day or week to edit</div>
+    </div>
+    <div class="btns">
+      <button class="btn" id="btnToday">Go to today</button>
+      <button class="btn primary edit-only" id="btnShifts">⚙️ Edit shifts</button>
+      <button class="btn edit-only" id="btnOpts">🎛️ Options</button>
+      <button class="btn edit-only" id="btnUndo" hidden>↩️ Undo</button>
+      <button class="btn edit-only" id="btnSwaps" hidden>🔁 Swap log</button>
+      <button class="btn" id="btnIcs" hidden>📅 Add to calendar</button>
+      <button class="btn edit-only" id="btnShare" hidden>🔗 Share copy</button>
+      <button class="btn" id="btnPrint">🖨️ Print</button>
+      <button class="btn edit-only" id="btnExport">⬇️ Backup</button>
+      <button class="btn edit-only" id="btnImport">⬆️ Restore</button>
+      <input type="file" id="fileIn" accept=".json" hidden>
+    </div>
+  </header>
+
+  <div class="card banner" id="banner"></div>
+  <div class="card" id="jumpBar" hidden>
+    <div class="jump">
+      <b>🔎 Jump to</b>
+      <input type="date" id="jDate" min="2027-01-01" max="2028-01-31">
+      <span class="hint">or find next</span>
+      <select id="jShift"></select>
+      <button class="btn" id="jFind">Find next</button>
+    </div>
+  </div>
+  <div class="card" id="next7" hidden></div>
+  <div class="card"><div class="legend" id="legend"></div></div>
+
+  <div class="tabs noprint">
+    <button class="tab on" data-view="cal">📅 Calendar</button>
+    <button class="tab" data-view="weeks">📋 Weekly list</button>
+  </div>
+
+  <div id="calView">
+    <div class="months" id="months"></div>
+    <div class="card">
+      <div class="mhead">
+        <button class="btn" id="prevM">‹</button>
+        <h2 id="mTitle"></h2>
+        <button class="btn" id="nextM">›</button>
+      </div>
+      <div class="msum" id="mSum" hidden></div>
+      <div class="grid" id="grid"></div>
+    </div>
+  </div>
+  <div id="weeksView" hidden></div>
+</div>
+
+<!-- Day/week editor -->
+<div class="overlay" id="dayOv"><div class="modal">
+  <h3 id="dTitle"></h3>
+  <div class="hint" id="dSub"></div>
+  <div class="warnbox" id="dWarn" hidden></div>
+  <label class="l">Shift</label>
+  <select id="dShift"></select>
+  <label class="l">Apply to</label>
+  <label class="radio"><input type="radio" name="scope" value="day"><span><b>This day only</b><br><span class="hint">One-off change (e.g. swap or day off)</span></span></label>
+  <label class="radio"><input type="radio" name="scope" value="week"><span><b>This whole week</b><br><span class="hint">Rotation after this week is unchanged</span></span></label>
+  <label class="radio"><input type="radio" name="scope" value="follow"><span><b>This week and all following weeks</b><br><span class="hint">Rotation restarts from the shift you pick</span></span></label>
+  <div id="dLeaveWrap" hidden>
+    <label class="l">Mark this day as</label>
+    <select id="dLeave">
+      <option value="">— Nothing —</option>
+      <option value="vacation">🏖️ Vacation (not counted as worked)</option>
+      <option value="sick">🤒 Sick leave (not counted as worked)</option>
+      <option value="holiday">🎉 Holiday (worked)</option>
+    </select>
+  </div>
+  <label class="l">Note (optional)</label>
+  <textarea id="dNote" rows="2" placeholder="e.g. Overtime, training, swap with Mark"></textarea>
+  <div class="actions">
+    <button class="btn" id="dReset">Reset to default</button>
+    <button class="btn" id="dCancel">Cancel</button>
+    <button class="btn primary" id="dSave">Save</button>
+  </div>
+</div></div>
+
+<!-- Shift settings -->
+<div class="overlay" id="shOv"><div class="modal">
+  <h3>Edit shifts</h3>
+  <div class="hint">Change names, times and colors. The whole calendar updates automatically.</div>
+  <div id="shRows" style="margin-top:12px"></div>
+  <label class="l" style="margin-top:14px">Rotation order (week 1 → week 2 → week 3 → repeat)</label>
+  <div id="rotRows"></div>
+  <div class="actions">
+    <button class="btn" id="shDefault">Restore defaults</button>
+    <button class="btn primary" id="shDone">Done</button>
+  </div>
+</div></div>
+
+<!-- Options -->
+<div class="overlay" id="opOv"><div class="modal">
+  <h3>🎛️ Options</h3>
+  <div class="hint" style="margin-bottom:10px">Turn extras on or off. Everything is off by default.</div>
+  <div id="opRows"></div>
+  <div class="actions"><button class="btn primary" id="opDone">Done</button></div>
+</div></div>
+
+<!-- Swap log -->
+<div class="overlay" id="swOv"><div class="modal">
+  <h3>🔁 Shift swap log</h3>
+  <div class="hint">Keep track of who covered whom.</div>
+  <label class="l">Date</label><input type="date" id="swDate" min="2027-01-01" max="2028-01-31">
+  <label class="l">Person</label><input type="text" id="swWho" placeholder="Name">
+  <label class="l">What happened</label>
+  <select id="swDir"><option value="iCovered">I covered their shift (they owe me)</option><option value="theyCovered">They covered my shift (I owe them)</option></select>
+  <label class="l">Note (optional)</label><input type="text" id="swNote" placeholder="e.g. Morning shift, family event">
+  <div class="actions" style="margin-top:10px"><button class="btn primary" id="swAdd">Add swap</button></div>
+  <label class="l">Balance</label><div id="swBal" class="hint"></div>
+  <label class="l">History</label><div id="swList"></div>
+  <div class="actions"><button class="btn" id="swClose">Close</button></div>
+</div></div>
+
+<!-- Calendar export -->
+<div class="overlay" id="icsOv"><div class="modal">
+  <h3>📅 Add to phone calendar</h3>
+  <div class="hint">Downloads an .ics file. Open it on your phone or computer to import every shift into Google, Apple or Outlook Calendar. Days off and leave days are skipped.</div>
+  <label class="l">Start from</label><input type="date" id="icsFrom" min="2027-01-01" max="2028-01-31">
+  <label class="l">Reminder</label>
+  <select id="icsRem"><option value="0">No reminder</option><option value="30">30 minutes before</option><option value="60" selected>1 hour before</option><option value="120">2 hours before</option><option value="180">3 hours before</option></select>
+  <div class="actions"><button class="btn" id="icsCancel">Cancel</button><button class="btn primary" id="icsGo">Download .ics</button></div>
+</div></div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+const ORIG='<!doctype html>\n'+document.documentElement.outerHTML;
+const RO=!!window.__RO;
+const KEY='shift-schedule-2027-v1';
+const START=new Date(2026,11,28,12);
+const RANGE_FROM=new Date(2027,0,1,12), RANGE_TO=new Date(2028,0,31,12);
+const MONTHS=['January','February','March','April','May','June','July','August','September','October','November','December'];
+const DOW=['Mon','Tue','Wed','Thu','Fri','Sat','Sun'];
+const DEFAULT={
+  shifts:[
+    {id:'night',name:'Night',start:'22:00',end:'07:00',color:'#4f46e5'},
+    {id:'morning',name:'Morning',start:'06:00',end:'15:00',color:'#d97706'},
+    {id:'afternoon',name:'Afternoon',start:'13:00',end:'22:00',color:'#0d9488'}],
+  rotation:['night','morning','afternoon'],
+  anchors:[{w:0,s:'night'}],weekOv:{},dayOv:{},notes:{},leave:{},swaps:[],
+  opts:{dark:false,next7:false,jump:false,hours:false,leave:false,holidays:false,rest:false,restMin:8,swaps:false,undo:false,ics:false,share:false}
+};
+let S=load();
+function load(){
+  const d=structuredClone(DEFAULT);
+  try{
+    const r=window.__EMBED||JSON.parse(localStorage.getItem(KEY)||'null');
+    if(r){Object.assign(d,r);d.opts=Object.assign({},DEFAULT.opts,r.opts||{})}
+  }catch(e){}
+  return d;
+}
+function save(){if(RO)return;try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
+
+/* undo */
+const hist=[];
+function snapshot(){hist.push(JSON.stringify(S));if(hist.length>50)hist.shift();updUndo()}
+function updUndo(){$('btnUndo').disabled=!hist.length}
+function undo(){if(!hist.length)return;const o=S.opts;S=JSON.parse(hist.pop());S.opts=o;save();renderAll();updUndo();toast('Undone ↩️')}
+
+const $=id=>document.getElementById(id);
+const iso=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
+const parse=k=>{const[y,m,d]=k.split('-').map(Number);return new Date(y,m-1,d,12)};
+const addDays=(d,n)=>{const x=new Date(d);x.setDate(x.getDate()+n);return x};
+const dayNum=d=>Math.floor(Date.UTC(d.getFullYear(),d.getMonth(),d.getDate())/864e5);
+const weekIdx=d=>Math.floor((dayNum(d)-dayNum(START))/7);
+const inRange=d=>dayNum(d)>=dayNum(RANGE_FROM)&&dayNum(d)<=dayNum(RANGE_TO);
+const shiftById=id=>S.shifts.find(s=>s.id===id);
+const mins=t=>{const[h,m]=t.split(':').map(Number);return h*60+m};
+function t12(t){let[h,m]=t.split(':').map(Number);const ap=h>=12?'PM':'AM';h=h%12||12;return h+(m?':'+String(m).padStart(2,'0'):'')+' '+ap}
+function range(s){return t12(s.start)+' – '+t12(s.end)+(mins(s.end)<=mins(s.start)?' (+1d)':'')}
+function hours(s){let d=mins(s.end)-mins(s.start);if(d<=0)d+=1440;return +(d/60).toFixed(2)}
+const fmtH=h=>(+h.toFixed(1))+'h';
+function esc(t){return String(t).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]))}
+
+function weekShiftId(w){
+  if(S.weekOv[w])return S.weekOv[w];
+  let a=null;for(const x of S.anchors){if(x.w<=w&&(!a||x.w>=a.w))a=x}
+  if(!a)a={w:0,s:S.rotation[0]};
+  const n=S.rotation.length;let pos=S.rotation.indexOf(a.s);if(pos<0)pos=0;
+  return S.rotation[(((pos+w-a.w)%n)+n)%n];
+}
+function dayShiftId(d){const k=iso(d);return S.dayOv[k]||weekShiftId(weekIdx(d))}
+const isLeaveOff=k=>S.leave[k]==='vacation'||S.leave[k]==='sick';
+function dayHours(d){const s=shiftById(dayShiftId(d));if(!s||isLeaveOff(iso(d)))return 0;return hours(s)}
+
+/* Philippine fixed-date holidays */
+const PH={'01-01':"New Year's Day",'04-09':'Araw ng Kagitingan','05-01':'Labor Day','06-12':'Independence Day','08-21':'Ninoy Aquino Day','11-01':"All Saints' Day",'11-30':'Bonifacio Day','12-08':'Immaculate Conception','12-24':'Christmas Eve','12-25':'Christmas Day','12-30':'Rizal Day','12-31':"New Year's Eve"};
+function phHoliday(d){const k=iso(d);if(k==='2027-08-30')return 'National Heroes Day';return PH[k.slice(5)]||null}
+
+function restWarn(d){
+  if(!S.opts.rest)return null;
+  const p=addDays(d,-1);if(!inRange(p)||!inRange(d))return null;
+  const a=shiftById(dayShiftId(p)),b=shiftById(dayShiftId(d));
+  if(!a||!b||isLeaveOff(iso(p))||isLeaveOff(iso(d)))return null;
+  const endA=mins(a.end)<=mins(a.start)?mins(a.end)+1440:mins(a.end);
+  const gap=1440+mins(b.start)-endA;
+  if(gap<S.opts.restMin*60)return gap<0?"Overlaps the previous day's shift":`Only ${+(gap/60).toFixed(1)}h rest after the previous shift`;
+  return null;
+}
+
+/* ---------- rendering ---------- */
+let view='cal',curMonth=0;
+const monthList=[];for(let i=0;i<13;i++)monthList.push(new Date(2027,i,1,12));
+(function(){const t=new Date();const i=monthList.findIndex(m=>m.getFullYear()===t.getFullYear()&&m.getMonth()===t.getMonth());curMonth=i>=0?i:0})();
+
+function chip(id){const s=shiftById(id);return s?`<span class="chip" style="background:${s.color}">${esc(s.name)}</span>`:'<span class="chip" style="background:#888">Day off</span>'}
+const LV={vacation:'🏖️ Vacation',sick:'🤒 Sick',holiday:'🎉 Holiday'};
+
+function renderAll(){applyOpts();renderBanner();renderLegend();renderNext7();renderJump();renderMonths();renderGrid();renderWeeks()}
+
+function applyOpts(){
+  const o=S.opts;
+  document.documentElement.dataset.theme=o.dark?'dark':'light';
+  $('btnUndo').hidden=!o.undo;$('btnSwaps').hidden=!o.swaps;$('btnIcs').hidden=!o.ics;$('btnShare').hidden=!o.share;
+  $('jumpBar').hidden=!o.jump;$('mSum').hidden=!(o.hours||o.leave);
+  if(RO)$('subtitle').textContent='View only · January 2027 – January 2028';
+}
+function renderBanner(){
+  const today=new Date();today.setHours(12);
+  let d=today,pre='Today';
+  if(!inRange(today)){d=RANGE_FROM;pre=dayNum(today)<dayNum(RANGE_FROM)?'Schedule starts '+d.toLocaleDateString('en-US',{weekday:'short',month:'short',day:'numeric',year:'numeric'}):'Schedule ended'}
+  const id=dayShiftId(d),s=shiftById(id),w=weekIdx(d);
+  $('banner').innerHTML=`<div><div class="hint">${pre}</div>
+   <div style="font-size:1.15rem;font-weight:700;margin-top:2px">${s?esc(s.name)+' shift':'Day off'} ${s?'· '+range(s):''}</div></div>
+   <div>${chip(weekShiftId(w+1))} <span class="hint">← next week</span></div>`;
+}
+function renderLegend(){
+  $('legend').innerHTML=S.rotation.map(id=>{const s=shiftById(id);return `<span class="chip" style="background:${s.color}">${esc(s.name)}: ${range(s)} · ${hours(s)}h</span>`}).join('')+
+   '<span class="hint" style="align-self:center">Rotation: '+S.rotation.map(id=>shiftById(id).name).join(' → ')+' → repeat</span>';
+}
+function renderNext7(){
+  const el=$('next7');if(!S.opts.next7){return}
+  const t=new Date();t.setHours(12);
+  let st=inRange(t)?t:RANGE_FROM;
+  if(dayNum(t)>dayNum(RANGE_TO)){el.innerHTML='<span class="hint">The schedule has ended.</span>';return}
+  let h=`<div style="font-weight:700;margin-bottom:8px">📆 Next 7 days${inRange(t)?'':' (from schedule start)'}</div><div class="n7">`;
+  for(let i=0;i<7;i++){
+    const d=addDays(st,i);if(!inRange(d))break;
+    const id=dayShiftId(d),s=shiftById(id),k=iso(d);
+    const lv=S.leave[k]?`<span class="tm">${LV[S.leave[k]]}</span>`:'';
+    h+=`<div class="c" data-d="${k}"><b>${d.toLocaleDateString('en-US',{weekday:'short'})} ${d.getDate()}</b>
+      <span class="tag" style="background:${s?s.color:'#888'}">${s?esc(s.name):'Off'}</span>${s?`<span class="tm">${range(s)}</span>`:''}${lv}</div>`;
+  }
+  el.innerHTML=h+'</div>';
+  el.querySelectorAll('.c').forEach(c=>c.onclick=()=>openDay(c.dataset.d,'day'));
+}
+function renderJump(){
+  if(!S.opts.jump)return;
+  const cur=$('jShift').value;
+  $('jShift').innerHTML=S.shifts.map(s=>`<option value="${s.id}">${esc(s.name)}</option>`).join('')+'<option value="off">Day off</option>';
+  if(cur)$('jShift').value=cur;
+}
+function renderMonths(){
+  $('months').innerHTML=monthList.map((m,i)=>`<button class="tab ${i===curMonth?'on':''}" data-m="${i}">${MONTHS[m.getMonth()].slice(0,3)} ${m.getFullYear()}</button>`).join('');
+  $('months').querySelectorAll('.tab').forEach(b=>b.onclick=()=>{curMonth=+b.dataset.m;renderMonths();renderGrid()});
+}
+function renderGrid(){
+  const m=monthList[curMonth],o=S.opts;
+  $('mTitle').textContent=MONTHS[m.getMonth()]+' '+m.getFullYear();
+  $('prevM').disabled=curMonth===0;$('nextM').disabled=curMonth===monthList.length-1;
+  const first=new Date(m.getFullYear(),m.getMonth(),1,12);
+  const lead=(first.getDay()+6)%7;
+  const dim=new Date(m.getFullYear(),m.getMonth()+1,0).getDate();
+  let h=DOW.map(d=>`<div class="dow">${d}</div>`).join('');
+  for(let i=0;i<lead;i++)h+='<div class="day blank"></div>';
+  const todayK=iso(new Date());
+  let totH=0,workDays=0,lc={vacation:0,sick:0,holiday:0};
+  for(let n=1;n<=dim;n++){
+    const d=new Date(m.getFullYear(),m.getMonth(),n,12),k=iso(d);
+    if(!inRange(d)){h+=`<div class="day blank"><span class="n" style="color:#bbb">${n}</span></div>`;continue}
+    const id=dayShiftId(d),s=shiftById(id),mod=!!S.dayOv[k]||!!S.weekOv[weekIdx(d)];
+    const hh=dayHours(d);totH+=hh;if(hh>0)workDays++;
+    if(S.leave[k])lc[S.leave[k]]++;
+    const warn=restWarn(d),hol=o.holidays?phHoliday(d):null;
+    h+=`<div class="day ${id==='off'?'off':''} ${k===todayK?'today':''} ${mod?'mod':''}" data-d="${k}">
+      <span class="n">${n}${warn?`<span title="${esc(warn)}">⚠️</span>`:''}</span>
+      <span class="tag" style="background:${s?s.color:'#888'}">${s?esc(s.name):'Off'}</span>
+      ${s?`<span class="tm">${range(s)}</span>`:''}
+      ${o.leave&&S.leave[k]?`<span class="lv ${S.leave[k]}">${LV[S.leave[k]]}</span>`:''}
+      ${hol?`<span class="hol" title="${esc(hol)}">🇵🇭 ${esc(hol)}</span>`:''}
+      ${S.notes[k]?`<span class="note">📝 ${esc(S.notes[k])}</span>`:''}
+    </div>`;
+  }
+  $('grid').innerHTML=h;
+  const parts=[];
+  if(o.hours)parts.push(`⏱️ ${fmtH(totH)} worked · ${workDays} shifts`);
+  if(o.leave){const l=[];if(lc.vacation)l.push(`🏖️ ${lc.vacation} vacation`);if(lc.sick)l.push(`🤒 ${lc.sick} sick`);if(lc.holiday)l.push(`🎉 ${lc.holiday} holiday`);if(l.length)parts.push(l.join(' · '))}
+  $('mSum').textContent=parts.join('   |   ');
+  $('grid').querySelectorAll('.day[data-d]').forEach(el=>el.onclick=()=>openDay(el.dataset.d,'day'));
+}
+function renderWeeks(){
+  const el=$('weeksView');let h='';
+  const todayW=weekIdx(new Date());
+  for(let w=0;;w++){
+    const mon=addDays(START,w*7),sun=addDays(mon,6);
+    if(dayNum(mon)>dayNum(RANGE_TO))break;
+    const id=weekShiftId(w),s=shiftById(id);
+    const fmt=d=>d.toLocaleDateString('en-US',{month:'short',day:'numeric'});
+    const days=[0,1,2,3,4,5,6].map(i=>addDays(mon,i));
+    const firstIn=days.find(inRange)||mon;
+    const dayMods=days.filter(d=>S.dayOv[iso(d)]).length;
+    const wh=days.filter(inRange).reduce((a,d)=>a+dayHours(d),0);
+    const extra=[];
+    if(dayMods)extra.push(`${dayMods} day edit${dayMods>1?'s':''}`);
+    if(S.opts.hours)extra.push(fmtH(wh));
+    h+=`<div class="wk ${w===todayW?'cur':''}" data-d="${iso(firstIn)}">
+      <span class="no">Wk ${w+1}</span>
+      <span class="rng">${fmt(mon)} – ${fmt(sun)}, ${sun.getFullYear()}</span>
+      ${chip(id)}
+      <span class="hrs">${s?range(s):''}${extra.length?' · '+extra.join(' · '):''}</span>
+    </div>`;
+  }
+  el.innerHTML=h;
+  el.querySelectorAll('.wk').forEach(r=>r.onclick=()=>openDay(r.dataset.d,'week'));
+}
+
+/* ---------- navigation ---------- */
+function setView(v){
+  view=v;
+  document.querySelectorAll('.tab[data-view]').forEach(x=>x.classList.toggle('on',x.dataset.view===v));
+  $('calView').hidden=v!=='cal';$('weeksView').hidden=v!=='weeks';
+}
+function goTo(d){
+  setView('cal');curMonth=(d.getFullYear()-2027)*12+d.getMonth();
+  renderMonths();renderGrid();
+  const el=document.querySelector(`.day[data-d="${iso(d)}"]`);
+  if(el){el.classList.add('flash');el.scrollIntoView({behavior:'smooth',block:'center'})}
+}
+
+/* ---------- day editor ---------- */
+let editKey=null;
+function openDay(k,scope){
+  if(RO)return;
+  editKey=k;const dt=parse(k),w=weekIdx(dt);
+  $('dTitle').textContent=dt.toLocaleDateString('en-US',{weekday:'long',month:'long',day:'numeric',year:'numeric'});
+  const hol=S.opts.holidays?phHoliday(dt):null;
+  $('dSub').textContent=`Week ${w+1} · currently ${shiftById(dayShiftId(dt))?.name||'Day off'}${hol?' · 🇵🇭 '+hol:''}`;
+  const warn=restWarn(dt);
+  $('dWarn').hidden=!warn;if(warn)$('dWarn').textContent='⚠️ '+warn;
+  $('dShift').innerHTML=S.shifts.map(s=>`<option value="${s.id}">${esc(s.name)} (${range(s)})</option>`).join('')+'<option value="off">Day off</option>';
+  $('dShift').value=dayShiftId(dt);
+  document.querySelector(`input[name=scope][value=${scope}]`).checked=true;
+  $('dNote').value=S.notes[k]||'';
+  $('dLeaveWrap').hidden=!S.opts.leave;$('dLeave').value=S.leave[k]||'';
+  $('dayOv').classList.add('open');
+}
+$('dCancel').onclick=()=>$('dayOv').classList.remove('open');
+$('dSave').onclick=()=>{
+  const dt=parse(editKey),w=weekIdx(dt);
+  const val=$('dShift').value,scope=document.querySelector('input[name=scope]:checked').value;
+  if(val==='off'&&scope!=='day'){toast('Day off applies to a single day only');return}
+  snapshot();
+  const note=$('dNote').value.trim();
+  if(note)S.notes[editKey]=note;else delete S.notes[editKey];
+  if(S.opts.leave){const lv=$('dLeave').value;if(lv)S.leave[editKey]=lv;else delete S.leave[editKey]}
+  const current=dayShiftId(dt);
+  if(val!==current||scope!=='day'){
+    if(scope==='day'){S.dayOv[editKey]=val}
+    else if(scope==='week'){S.weekOv[w]=val}
+    else{
+      S.anchors=S.anchors.filter(a=>a.w<w);S.anchors.push({w,s:val});
+      for(const k of Object.keys(S.weekOv))if(+k>=w)delete S.weekOv[k];
+    }
+  }
+  save();renderAll();$('dayOv').classList.remove('open');toast('Saved ✓');
+};
+$('dReset').onclick=()=>{
+  snapshot();const w=weekIdx(parse(editKey));
+  delete S.dayOv[editKey];delete S.weekOv[w];delete S.notes[editKey];delete S.leave[editKey];
+  save();renderAll();$('dayOv').classList.remove('open');toast('Reset to rotation');
+};
+
+/* ---------- shift settings ---------- */
+function renderShiftEditor(){
+  $('shRows').innerHTML=S.shifts.map((s,i)=>`<div class="row">
+    <input type="color" value="${s.color}" data-i="${i}" data-f="color">
+    <input type="text" value="${esc(s.name)}" data-i="${i}" data-f="name">
+    <input type="time" value="${s.start}" data-i="${i}" data-f="start">
+    <input type="time" value="${s.end}" data-i="${i}" data-f="end"></div>`).join('')+
+    '<div class="hint">Color · name · start · end (end earlier than start = ends next day)</div>';
+  $('shRows').querySelectorAll('input').forEach(inp=>inp.onchange=()=>{
+    const s=S.shifts[+inp.dataset.i];if(!inp.value)return;
+    snapshot();
+    s[inp.dataset.f]=inp.dataset.f==='name'?(inp.value.trim()||s.name):inp.value;
+    save();renderAll();
+  });
+  $('rotRows').innerHTML=S.rotation.map((id,i)=>`<div class="row">
+    <span style="width:22px;color:var(--muted)">${i+1}.</span>${chip(id)}<span style="flex:1"></span>
+    <button class="btn" data-up="${i}" ${i===0?'disabled':''}>↑</button>
+    <button class="btn" data-dn="${i}" ${i===S.rotation.length-1?'disabled':''}>↓</button></div>`).join('');
+  $('rotRows').querySelectorAll('[data-up]').forEach(b=>b.onclick=()=>swap(+b.dataset.up,-1));
+  $('rotRows').querySelectorAll('[data-dn]').forEach(b=>b.onclick=()=>swap(+b.dataset.dn,1));
+}
+function swap(i,dir){snapshot();const r=S.rotation;[r[i],r[i+dir]]=[r[i+dir],r[i]];save();renderShiftEditor();renderAll()}
+$('btnShifts').onclick=()=>{renderShiftEditor();$('shOv').classList.add('open')};
+$('shDone').onclick=()=>$('shOv').classList.remove('open');
+$('shDefault').onclick=()=>{if(confirm('Restore default shifts and rotation? Your edits to days and weeks will be kept.')){snapshot();const d=structuredClone(DEFAULT);S.shifts=d.shifts;S.rotation=d.rotation;save();renderShiftEditor();renderAll()}};
+
+/* ---------- options ---------- */
+const OPTS=[
+ ['dark','🌙 Dark mode','Easier on the eyes, especially on night shift.'],
+ ['next7','📆 "Next 7 days" strip','A quick look at the week ahead at the top of the page.'],
+ ['jump','🔎 Jump to date / find next shift','Go straight to a date, or find the next day with a certain shift.'],
+ ['hours','⏱️ Hours summary','Shows hours worked and number of shifts per month and per week.'],
+ ['leave','🏖️ Leave marking','Mark days as vacation, sick or holiday. Vacation and sick days are not counted as worked hours.'],
+ ['holidays','🇵🇭 Show Philippine holidays','Fixed-date holidays only. Moveable ones (Holy Week, Eid) are not included, so mark them yourself using Leave marking.'],
+ ['rest','⚠️ Rest-time warning','Flags a day that starts too soon after the previous shift ends.'],
+ ['swaps','🔁 Shift swap log','Track who covered whose shift and who owes whom.'],
+ ['undo','↩️ Undo button','Undo your last edits (up to 50 steps, while the page is open).'],
+ ['ics','📅 Add to phone calendar','Download an .ics file with all your shifts and optional reminders.'],
+ ['share','🔗 Read-only share copy','Download a view-only copy of this schedule to send to family or a manager.']
+];
+function renderOpts(){
+  $('opRows').innerHTML=OPTS.map(([k,t,d])=>`<label class="opt"><input type="checkbox" data-o="${k}" ${S.opts[k]?'checked':''}><span><b>${t}</b><br><span class="hint">${d}</span>
+   ${k==='rest'&&S.opts.rest?`<br><select id="restMin" style="margin-top:6px;padding:5px 8px;border:1px solid var(--line);border-radius:8px;background:var(--card);color:var(--text)">${[6,8,10,11,12].map(n=>`<option value="${n}" ${S.opts.restMin===n?'selected':''}>Warn if less than ${n} hours</option>`).join('')}</select>`:''}
+   </span></label>`).join('');
+  $('opRows').querySelectorAll('input[data-o]').forEach(c=>c.onchange=()=>{S.opts[c.dataset.o]=c.checked;save();renderAll();renderOpts()});
+  const rm=$('restMin');if(rm){rm.onclick=e=>e.stopPropagation();rm.onchange=()=>{S.opts.restMin=+rm.value;save();renderAll()}}
+}
+$('btnOpts').onclick=()=>{renderOpts();$('opOv').classList.add('open')};
+$('opDone').onclick=()=>$('opOv').classList.remove('open');
+
+/* ---------- swap log ---------- */
+function renderSwaps(){
+  const bal={};
+  S.swaps.forEach(x=>{bal[x.who]=(bal[x.who]||0)+(x.dir==='iCovered'?1:-1)});
+  const lines=Object.entries(bal).map(([w,n])=>n>0?`${esc(w)} owes you <b>${n}</b>`:n<0?`You owe ${esc(w)} <b>${-n}</b>`:`${esc(w)}: even`);
+  $('swBal').innerHTML=lines.length?lines.join('<br>'):'No swaps yet.';
+  const list=[...S.swaps].map((x,i)=>({x,i})).sort((a,b)=>b.x.date.localeCompare(a.x.date));
+  $('swList').innerHTML=list.length?list.map(({x,i})=>`<div class="sw"><span>${parse(x.date).toLocaleDateString('en-US',{month:'short',day:'numeric',year:'numeric'})} · ${x.dir==='iCovered'?'Covered for':'Covered by'} <b>${esc(x.who)}</b>${x.note?' · '+esc(x.note):''}</span><button data-del="${i}" title="Delete">✕</button></div>`).join(''):'<span class="hint">Nothing logged.</span>';
+  $('swList').querySelectorAll('[data-del]').forEach(b=>b.onclick=()=>{snapshot();S.swaps.splice(+b.dataset.del,1);save();renderSwaps()});
+}
+$('btnSwaps').onclick=()=>{$('swDate').value=iso(new Date());renderSwaps();$('swOv').classList.add('open')};
+$('swClose').onclick=()=>$('swOv').classList.remove('open');
+$('swAdd').onclick=()=>{
+  const who=$('swWho').value.trim(),date=$('swDate').value;
+  if(!who||!date){toast('Enter a date and a name');return}
+  snapshot();S.swaps.push({date,who,dir:$('swDir').value,note:$('swNote').value.trim()});
+  $('swWho').value='';$('swNote').value='';save();renderSwaps();toast('Swap added ✓');
+};
+
+/* ---------- calendar export ---------- */
+$('btnIcs').onclick=()=>{const t=new Date();$('icsFrom').value=iso(inRange(t)?t:RANGE_FROM);$('icsOv').classList.add('open')};
+$('icsCancel').onclick=()=>$('icsOv').classList.remove('open');
+$('icsGo').onclick=()=>{
+  let from=$('icsFrom').value?parse($('icsFrom').value):RANGE_FROM;if(dayNum(from)<dayNum(RANGE_FROM))from=RANGE_FROM;
+  const rem=+$('icsRem').value;
+  const ds=(d,t)=>iso(d).replace(/-/g,'')+'T'+t.replace(':','')+'00';
+  const stamp=new Date().toISOString().replace(/[-:]/g,'').replace(/\.\d+/,'');
+  const esc2=t=>String(t).replace(/\\/g,'\\\\').replace(/[,;]/g,m=>'\\'+m).replace(/\n/g,'\\n');
+  const L=['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//Shift Schedule//EN','CALSCALE:GREGORIAN','X-WR-CALNAME:Work Shifts',
+   'BEGIN:VTIMEZONE','TZID:Asia/Manila','BEGIN:STANDARD','DTSTART:19700101T000000','TZOFFSETFROM:+0800','TZOFFSETTO:+0800','TZNAME:PST','END:STANDARD','END:VTIMEZONE'];
+  let n=0;
+  for(let d=from;dayNum(d)<=dayNum(RANGE_TO);d=addDays(d,1)){
+    const k=iso(d),s=shiftById(dayShiftId(d));
+    if(!s||isLeaveOff(k))continue;
+    const endD=mins(s.end)<=mins(s.start)?addDays(d,1):d;
+    L.push('BEGIN:VEVENT',`UID:${k}-${s.id}@shift-schedule`,`DTSTAMP:${stamp}Z`,
+      `DTSTART;TZID=Asia/Manila:${ds(d,s.start)}`,`DTEND;TZID=Asia/Manila:${ds(endD,s.end)}`,
+      `SUMMARY:${esc2(s.name+' shift')}`);
+    if(S.notes[k])L.push('DESCRIPTION:'+esc2(S.notes[k]));
+    if(rem>0)L.push('BEGIN:VALARM','ACTION:DISPLAY','DESCRIPTION:'+esc2(s.name+' shift starts soon'),`TRIGGER:-PT${rem}M`,'END:VALARM');
+    L.push('END:VEVENT');n++;
+  }
+  L.push('END:VCALENDAR');
+  download(new Blob([L.join('\r\n')],{type:'text/calendar'}),'work-shifts.ics');
+  $('icsOv').classList.remove('open');toast(`Exported ${n} shifts ✓`);
+};
+
+/* ---------- share (read-only copy) ---------- */
+$('btnShare').onclick=()=>{
+  const inc=confirm('Include your day notes in the shared copy?\nOK = include notes, Cancel = leave notes out.\n(Your swap log is never included.)');
+  const data={shifts:S.shifts,rotation:S.rotation,anchors:S.anchors,weekOv:S.weekOv,dayOv:S.dayOv,notes:inc?S.notes:{},leave:S.leave,swaps:[],
+    opts:Object.assign({},S.opts,{undo:false,swaps:false,ics:false,share:false})};
+  const json=JSON.stringify(data).replace(/</g,'\\u003c');
+  const tag='<scr'+'ipt>';
+  const html=ORIG.replace(tag,()=>tag+'window.__EMBED='+json+';window.__RO=true;');
+  download(new Blob([html],{type:'text/html'}),'shift-schedule-view-only.html');
+  toast('View-only copy downloaded');
+};
+
+/* ---------- misc ---------- */
+function download(blob,name){const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),2000)}
+document.querySelectorAll('.overlay').forEach(o=>o.addEventListener('mousedown',e=>{if(e.target===o)o.classList.remove('open')}));
+document.querySelectorAll('.tab[data-view]').forEach(b=>b.onclick=()=>setView(b.dataset.view));
+$('prevM').onclick=()=>{if(curMonth>0){curMonth--;renderMonths();renderGrid()}};
+$('nextM').onclick=()=>{if(curMonth<monthList.length-1){curMonth++;renderMonths();renderGrid()}};
+$('btnToday').onclick=()=>{
+  const t=new Date();
+  if(!inRange(t)){toast('Today is outside the schedule range');setView('cal');curMonth=0;renderMonths();renderGrid();return}
+  goTo(t);
+};
+$('jDate').onchange=()=>{if($('jDate').value)goTo(parse($('jDate').value))};
+$('jFind').onclick=()=>{
+  const want=$('jShift').value;
+  let st=$('jDate').value?addDays(parse($('jDate').value),1):(()=>{const t=new Date();t.setHours(12);return inRange(t)?addDays(t,1):RANGE_FROM})();
+  if(dayNum(st)<dayNum(RANGE_FROM))st=RANGE_FROM;
+  for(let d=st;dayNum(d)<=dayNum(RANGE_TO);d=addDays(d,1)){
+    if(dayShiftId(d)===want&&!isLeaveOff(iso(d))){$('jDate').value=iso(d);goTo(d);return}
+  }
+  toast('No more matching days found');
+};
+$('btnUndo').onclick=undo;
+$('btnPrint').onclick=()=>window.print();
+$('btnExport').onclick=()=>{download(new Blob([JSON.stringify(S,null,2)],{type:'application/json'}),'shift-schedule-backup.json');toast('Backup downloaded')};
+$('btnImport').onclick=()=>$('fileIn').click();
+$('fileIn').onchange=e=>{
+  const f=e.target.files[0];if(!f)return;const r=new FileReader();
+  r.onload=()=>{try{const d=JSON.parse(r.result);if(!d.shifts||!d.rotation)throw 0;snapshot();const n=structuredClone(DEFAULT);Object.assign(n,d);n.opts=Object.assign({},DEFAULT.opts,d.opts||{});S=n;save();renderAll();toast('Backup restored ✓')}catch(x){toast('Invalid backup file')}};
+  r.readAsText(f);e.target.value='';
+};
+let tt;function toast(m){const t=$('toast');t.textContent=m;t.classList.add('show');clearTimeout(tt);tt=setTimeout(()=>t.classList.remove('show'),1900)}
+if(RO)document.body.classList.add('ro');
+updUndo();renderAll();
+</script>
+</body>
+</html>
